@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd:*)",
+      "Bash(curl -sL \"https://placehold.co/32x32/4F46E5/white/png?text=RC\" -o favicon.png)",
+      "Bash(file:*)",
+      "Bash(find:*)",
+      "Bash(cat:*)",
+      "Bash(ln:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run build:*)",
+      "Bash(supabase db reset --debug)",
+      "Bash(supabase db logs:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker ps:*)",
+      "Bash(supabase db reset)",
+      "Bash(curl -s -X POST http://localhost:3001/api/auth/signup -H \"Content-Type: application/json\" -d '{\"\"\"\"email\"\"\"\":\"\"\"\"test@example.com\"\"\"\",\"\"\"\"password\"\"\"\":\"\"\"\"testpassword123\"\"\"\"}')",
+      "Bash(curl -s -X POST http://localhost:3001/api/auth/signup -H 'Content-Type: application/json' -d '{\"\"\"\"email\"\"\"\":\"\"\"\"test@example.com\"\"\"\",\"\"\"\"password\"\"\"\":\"\"\"\"testpassword123\"\"\"\"}')",
+      "Bash(curl -s http://localhost:3001/api/auth/me -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjU0MzIxL2F1dGgvdjEiLCJzdWIiOiI1MTRhZDYwMS05OTQ5LTQzOTItOWQ4OS0wODQ4MmYwMDk4M2UiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzY4MzE0MjkzLCJpYXQiOjE3NjgzMTA2OTMsImVtYWlsIjoidGVzdEBleGFtcGxlLmNvbSIsInBob25lIjoiIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiwiZW1haWxfdmVyaWZpZWQidHJ1ZSwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJzdWIiOiI1MTRhZDYwMS05OTQ5LTQzOTItOWQ4OS0wODQ4MmYwMDk4M2UifSwicm9sZSI6ImF1dGhlbnRpY2F0ZWQiLCJhYWwiOiJhYWwxIiwiYW1yIjpbeyJtZXRob2QiOiJwYXNzd29yZCIsInRpbWVzdGFtcCI6MTc2ODMxMDY5M31dLCJzZXNzaW9uX2lkIjoiYWZhNGY3ZmYtMWIxYS00ZTU5LTg2NTgtNDJiY2Q3ZDZkYzIzIiwiaXNfYW5vbnltb3VzIjpmYWxzZX0.fWrkJzNf5f64gDHBv6v_v_e8Xu8_wqg0iyeCMpy9EmA')",
+      "Bash(curl -s -X POST http://localhost:3001/api/auth/login -H 'Content-Type: application/json' -d '{\"\"\"\"email\"\"\"\":\"\"\"\"test@example.com\"\"\"\",\"\"\"\"password\"\"\"\":\"\"\"\"testpassword123\"\"\"\"}')",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjU0MzIxL2F1dGgvdjEiLCJzdWIiOiI1MTRhZDYwMS05OTQ5LTQzOTItOWQ4OS0wODQ4MmYwMDk4M2UiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzY4MzE0MzQ4LCJpYXQiOjE3NjgzMTA3NDgsImVtYWlsIjoidGVzdEBleGFtcGxlLmNvbSIsInBob25lIjoiIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsInBob25lX3ZlcmlmaWVkIjpmYWxzZSwic3ViIjoiNTE0YWQ2MDEtOTk0OS00MzkyLTlkODktMDg0ODJmMDA5ODNlIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoicGFzc3dvcmQiLCJ0aW1lc3RhbXAiOjE3NjgzMTA3NDh9XSwic2Vzc2lvbl9pZCI6ImVmNWZmMDJjLThlNTktNGM0Ni1hNDAzLWYwMDVmNmNkYWFlOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.QcOIiN6W5OQwkPuUuNyZI3EWqDYzEWaaRLVcBXf2ySM\" curl -s http://localhost:3001/api/auth/me -H \"Authorization: Bearer $TOKEN\")",
+      "Bash(curl:*)",
+      "Bash(supabase status:*)",
+      "Bash(supabase db reset --no-seed)",
+      "Bash(lsof:*)",
+      "Bash(xargs kill:*)",
+      "WebSearch",
+      "WebFetch(domain:www.nngroup.com)",
+      "Bash(npm run)",
+      "Bash(pkill:*)",
+      "Bash(supabase start)",
+      "Bash(PGPASSWORD=postgres psql:*)",
+      "Bash(kill:*)",
+      "Bash(npx expo install:*)",
+      "Bash(tail:*)",
+      "Bash(grep:*)",
+      "Bash(tree:*)"
+    ]
+  }
+}
