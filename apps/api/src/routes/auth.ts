@@ -16,7 +16,7 @@ router.post(
   validateRequest,
   asyncHandler(async (req, res) => {
     const { email, password } = req.body;
-    console.log('[Auth] Signup attempt for:', email);
+    console.log('[Auth] Signup attempt');
 
     // Use regular signUp instead of admin.createUser for better local dev compatibility
     const { data, error } = await supabaseAdmin.auth.signUp({
@@ -80,7 +80,7 @@ router.post(
     }
 
     // If no session (email confirmation required), try to sign in
-    console.log('[Auth] No session from signup, attempting sign in:', email);
+    console.log('[Auth] No session from signup, attempting sign in');
     const { data: signInData, error: signInError } = await supabaseAdmin.auth.signInWithPassword({
       email,
       password,
@@ -136,7 +136,7 @@ router.post(
   validateRequest,
   asyncHandler(async (req, res) => {
     const { email, password } = req.body;
-    console.log('[Auth] Login attempt for:', email);
+    console.log('[Auth] Login attempt');
 
     const { data, error } = await supabaseAdmin.auth.signInWithPassword({
       email,
@@ -212,7 +212,7 @@ router.get(
 
     // If profile doesn't exist (e.g., OAuth user), create one
     if (error?.code === 'PGRST116' || !profile) {
-      console.log('[Auth] Creating profile for OAuth user:', user.email);
+      console.log('[Auth] Creating profile for OAuth user');
       const { data: newProfile, error: createError } = await supabase
         .from('profiles')
         .insert({

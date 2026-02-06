@@ -11,10 +11,10 @@ router.use(optionalAuth);
 router.post(
   '/client',
   [
-    body('message').isString().notEmpty(),
-    body('stack').optional().isString(),
-    body('route').optional().isString(),
-    body('platform').optional().isString(),
+    body('message').isString().notEmpty().isLength({ max: 2000 }),
+    body('stack').optional().isString().isLength({ max: 20000 }),
+    body('route').optional().isString().isLength({ max: 512 }),
+    body('platform').optional().isString().isLength({ max: 64 }),
     body('context').optional().isObject(),
   ],
   validateRequest,
