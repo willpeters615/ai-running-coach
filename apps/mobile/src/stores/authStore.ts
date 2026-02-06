@@ -141,10 +141,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     try {
       const response = await api.signIn(email, password);
       log.debug('Sign in successful');
+      const token = await StorageAdapter.getItem('auth_token');
+      const isAuthenticated = !!token;
 
       set({
         user: response.data?.user,
-        isAuthenticated: true,
+        isAuthenticated,
         isLoading: false,
       });
     } catch (error) {
@@ -164,10 +166,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     try {
       const response = await api.signUp(email, password);
       log.debug('Sign up successful');
+      const token = await StorageAdapter.getItem('auth_token');
+      const isAuthenticated = !!token;
 
       set({
         user: response.data?.user,
-        isAuthenticated: true,
+        isAuthenticated,
         isLoading: false,
       });
     } catch (error) {

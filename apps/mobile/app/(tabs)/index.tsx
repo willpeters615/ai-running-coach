@@ -47,26 +47,29 @@ export default function TodayScreen() {
       return;
     }
     try {
-      const [currentWeekRes, lastWeekRes, loadRes] = await Promise.all([
-        api.getVolumeAnalytics('week'),
-        api.getVolumeAnalytics('week'), // Will get last week's data from backend
+      const [volumeRes, loadRes] = await Promise.all([
+        api.getVolumeAnalytics('month'),
         api.getTrainingLoad(),
       ]);
 
-      const currentTotals = currentWeekRes.data?.totals;
+      const weeklyData = volumeRes.data?.data || [];
+      const currentWeekData = weeklyData[weeklyData.length - 1];
+      const lastWeekData = weeklyData[weeklyData.length - 2];
+
+      const currentTotals = volumeRes.data?.totals;
       setWeekSummary({
-        plannedKm: currentTotals?.plannedKm || 0,
-        actualKm: currentTotals?.actualKm || 0,
-        compliance: currentTotals?.overallCompliance || 0,
+        plannedKm: currentWeekData?.plannedKm || 0,
+        actualKm: currentWeekData?.actualKm || 0,
+        compliance: currentWeekData?.compliance || 0,
       });
 
-      // Get last week's data (this is simplified - in production you'd calculate properly)
-      const lastWeekData = currentWeekRes.data?.data;
-      if (lastWeekData && lastWeekData.length > 1) {
+      if (lastWeekData) {
         setLastWeekSummary({
-          plannedKm: lastWeekData[0]?.plannedKm || 0,
-          actualKm: lastWeekData[0]?.actualKm || 0,
+          plannedKm: lastWeekData?.plannedKm || 0,
+          actualKm: lastWeekData?.actualKm || 0,
         });
+      } else {
+        setLastWeekSummary(null);
       }
 
       setTrainingLoad({

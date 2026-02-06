@@ -87,12 +87,20 @@ router.get(
       }
     });
 
+    let longestRunKm = 0;
     const data = Object.entries(weeklyData).map(([date, { planned, actual }]) => ({
       date,
       plannedKm: Math.round(planned * 10) / 10,
       actualKm: Math.round(actual * 10) / 10,
       compliance: planned > 0 ? Math.round((actual / planned) * 100) : 0,
     }));
+
+    days?.forEach((day: any) => {
+      const dayActual = day.activities?.[0]?.distance_meters
+        ? day.activities[0].distance_meters / 1000
+        : 0;
+      if (dayActual > longestRunKm) longestRunKm = dayActual;
+    });
 
     const totals = data.reduce(
       (acc, week) => ({
@@ -113,6 +121,7 @@ router.get(
             ? Math.round((totals.actualKm / totals.plannedKm) * 100)
             : 0,
         },
+        longestRunKm: Math.round(longestRunKm * 10) / 10,
       },
     });
   })
@@ -148,15 +157,16 @@ router.get(
       .eq('plan_id', plan.id)
       .lte('date', today);
 
+    const nonRestDays = (days || []).filter((d: any) => d.workout_type !== 'rest');
     const stats = {
-      workoutsPlanned: days?.length || 0,
+      workoutsPlanned: nonRestDays.length || 0,
       workoutsCompleted: 0,
       workoutsSkipped: 0,
       workoutsModified: 0,
       byType: {} as Record<string, { planned: number; completed: number; rate: number }>,
     };
 
-    days?.forEach((day: any) => {
+    nonRestDays.forEach((day: any) => {
       // Overall stats
       if (day.status === 'completed') stats.workoutsCompleted++;
       if (day.status === 'skipped') stats.workoutsSkipped++;
